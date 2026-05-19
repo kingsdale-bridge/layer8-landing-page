@@ -277,11 +277,11 @@ function App() {
             <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#F59C4D]">Start with a conversation</p>
-                <a href="mailto:hello@layer8.network" className="mt-2 inline-block text-lg font-semibold text-[#111111] underline decoration-[#F59C4D] underline-offset-4">
-                  hello@layer8.network
+                <a href="mailto:hello@layereight.net" className="mt-2 inline-block text-lg font-semibold text-[#111111] underline decoration-[#F59C4D] underline-offset-4">
+                  hello@layereight.net
                 </a>
               </div>
-              <ButtonLink href="mailto:hello@layer8.network">Book a call</ButtonLink>
+              <ButtonLink href="mailto:hello@layereight.net">Book a call</ButtonLink>
             </div>
           </div>
         </section>
@@ -297,7 +297,7 @@ function App() {
           </div>
           <div className="space-y-2 text-left lg:text-right">
             <p>
-              <a href="mailto:hello@layer8.network" className="transition hover:text-[#111111]">hello@layer8.network</a>
+              <a href="mailto:hello@layereight.net" className="transition hover:text-[#111111]">hello@layereight.net</a>
             </p>
             <p>
               <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" className="transition hover:text-[#111111]">
