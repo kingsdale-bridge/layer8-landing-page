@@ -61,11 +61,22 @@
         <p class="eyebrow">Contact</p>
         <h2 id="contact-heading">What are you working on?</h2>
         <p>A short description is enough to start.</p>
+        <div class="contact-actions">
+          <a class="button light" href="mailto:hello@layereight.net">Email Layer 8 <span aria-hidden="true">↗</span></a>
+          <p class="contact-email">hello@layereight.net</p>
+        </div>
       </div>
-      <div class="contact-actions">
-        <a class="button light" href="mailto:hello@layereight.net">Email Layer 8 <span aria-hidden="true">↗</span></a>
-        <p class="contact-email">hello@layereight.net</p>
-      </div>
+      <form class="contact-form" name="layer8-contact" method="post" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="contact-heading" aria-describedby="contact-privacy">
+        <input type="hidden" name="form-name" value="layer8-contact">
+        <div hidden><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></div>
+        <div class="contact-form-fields">
+          <div><label for="enquiry-name">Name</label><input id="enquiry-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+          <div><label for="enquiry-email">Email</label><input id="enquiry-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+        </div>
+        <div><label for="enquiry-message">Message</label><p id="message-hint">Leave out passwords, customer details and network configurations.</p><textarea id="enquiry-message" name="message" rows="4" maxlength="3000" aria-describedby="message-hint" required></textarea></div>
+        <p id="contact-privacy">We use your name, email address and message to respond to your enquiry. Netlify stores your submission and sends a notification to our Zoho Mail inbox. For questions about your data or to request deletion, email <a href="mailto:hello@layereight.net">hello@layereight.net</a>.</p>
+        <button class="button form-submit" type="submit">Send enquiry <span aria-hidden="true">↗</span></button>
+      </form>
     </div>
   </section>
 </main>

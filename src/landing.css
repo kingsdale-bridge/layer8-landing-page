@@ -23,3 +23,17 @@ a:focus-visible{outline-color:#7A4A1D}
 .contact-email{font-size:.9rem;overflow-wrap:anywhere;user-select:text}
 .footer{display:flex;flex-direction:column;justify-content:center;gap:.15rem;text-align:center}
 .footer strong{color:var(--ink);font-size:1rem}
+.contact-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.contact-actions{margin-top:1.45rem}
+.contact-form{display:grid;gap:.85rem;min-width:0}
+.contact-form-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.contact-form label{display:block;font-weight:680;margin-bottom:.25rem}
+.contact-form input:not([type="hidden"]),.contact-form textarea{width:100%;min-height:44px;border:1px solid #9F9A91;border-radius:.32rem;background:var(--paper);color:var(--ink);font:inherit;padding:.56rem .7rem}
+.contact-form textarea{resize:vertical}
+.contact-form input:focus-visible,.contact-form textarea:focus-visible,.form-submit:focus-visible{outline:3px solid var(--brand-orange);outline-offset:3px}
+.contact-form p{font-size:.9rem;line-height:1.5;margin:0;overflow-wrap:anywhere}
+.contact-form #message-hint{margin-bottom:.5rem}
+.form-submit{justify-self:start;cursor:pointer;border:0;background:var(--brand-orange);color:var(--ink);font-family:inherit}
+.form-submit:hover{background:var(--brand-orange-hover)}
+@media(max-width:780px){.contact-inner{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:500px){.contact-form-fields{grid-template-columns:minmax(0,1fr)}}
