@@ -1,25 +1,18 @@
-name: Deploy Layer 8 site
+name: Verify Layer 8 site
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -33,17 +26,20 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Lint
+        run: npm run lint
+
       - name: Build
         run: npm run build
 
-      - name: Set up Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./dist
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Check static output for Netlify
+        run: |
+          test -s dist/robots.txt
+          test -s dist/sitemap.xml
+          grep -Fq '<h1' dist/index.html
+          grep -Fq 'mailto:hello@layereight.net' dist/index.html
+          grep -Fq 'href="/assets/' dist/index.html
+          if grep -Fq 'name="layer8-contact"' dist/index.html; then
+            test -s dist/thank-you/index.html
+            grep -Fq 'data-netlify="true"' dist/index.html
+          fi
